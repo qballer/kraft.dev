@@ -29,6 +29,7 @@ export const joinFormFields: Record<string, string> = {
   role: 'entry.1896308029',
   email: 'entry.1921723595',
   phone: 'entry.436260838',
+  linkedin: 'entry.1342158336',
 };
 
 /** Google Tag Manager container id (GA4 is configured inside GTM). Empty string = nothing loaded. */

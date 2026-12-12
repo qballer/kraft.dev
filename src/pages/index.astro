@@ -55,7 +55,8 @@ const fields = [
   { name: 'company', label: 'Company', type: 'text', autocomplete: 'organization' },
   { name: 'role', label: 'Role', type: 'text', autocomplete: 'organization-title' },
   { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email' },
-  { name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel', inputmode: 'tel', hint: 'For the WhatsApp invite, e.g. +972 50 123 4567' },
+  { name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel', inputmode: 'tel', hint: 'Israeli mobile for the WhatsApp invite, e.g. 050 123 4567' },
+  { name: 'linkedin', label: 'LinkedIn profile', type: 'text', autocomplete: 'url', inputmode: 'url', hint: 'e.g. linkedin.com/in/your-name', wide: true },
 ] as const;
 
 const venue = 'HiBob offices, Derech Menachem Begin 148, Tel Aviv';
@@ -213,6 +214,10 @@ const jsonLd = {
               </div>
             ))
           }
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="field--wide submit-row">
             <button class="btn" type="submit" disabled={!joinFormEndpoint} aria-describedby="join-note">
               Join the community
@@ -249,19 +254,36 @@ const jsonLd = {
     role: 'Please enter your role.',
     email: 'Please enter your email.',
     phone: 'Please enter your phone number.',
+    linkedin: 'Please enter your LinkedIn profile.',
   };
+
+  // The Google Form enforces the same rules server-side: phone must match \+9725[0-9]{8},
+  // LinkedIn must contain linkedin.com/in/. Keep the two in sync, or real sign-ups get dropped silently.
+  function normalizePhone(v: string): string {
+    if (!/^\+?[\d\s\-().]+$/.test(v)) return '';
+    const d = v.replace(/\D/g, '');
+    if (d.startsWith('972')) return `+${d}`;
+    if (d.startsWith('0')) return `+972${d.slice(1)}`;
+    return `+${d}`;
+  }
+  const normalizeLinkedin = (v: string) => v.trim().toLowerCase();
 
   function problem(input: HTMLInputElement): string {
     const v = input.value.trim();
     if (!v) return required[input.name] ?? 'This field is required.';
     if (input.name === 'email' && (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)))
       return 'Please enter a valid email, like name@company.com.';
-    if (input.name === 'phone') {
-      const digits = v.replace(/\D/g, '').length;
-      if (!/^\+?[\d\s\-().]+$/.test(v) || digits < 7 || digits > 15)
-        return 'Please enter a valid phone number, like +972 50 123 4567.';
-    }
+    if (input.name === 'phone' && !/^\+9725\d{8}$/.test(normalizePhone(v)))
+      return 'Please enter an Israeli mobile number, like 050 123 4567.';
+    if (input.name === 'linkedin' && !/linkedin\.com\/in\/[^\s/?#]+/.test(normalizeLinkedin(v)))
+      return 'Please enter your LinkedIn profile link, like linkedin.com/in/your-name.';
     return '';
+  }
+
+  function value(input: HTMLInputElement): string {
+    if (input.name === 'phone') return normalizePhone(input.value.trim());
+    if (input.name === 'linkedin') return normalizeLinkedin(input.value);
+    return input.value.trim();
   }
 
   function check(input: HTMLInputElement): boolean {
@@ -276,7 +298,8 @@ const jsonLd = {
   if (form) {
     // JS takes over validation; without JS the browser's native `required` checks still apply.
     form.noValidate = true;
-    const inputs = Array.from(form.querySelectorAll('input'));
+    const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input:not([name="website"])'));
+    const trap = form.querySelector<HTMLInputElement>('input[name="website"]');
 
     for (const input of inputs) {
       input.addEventListener('blur', () => {
@@ -297,6 +320,12 @@ const jsonLd = {
         return;
       }
       if (!endpoint) return;
+      // Honeypot: people never see this field, bots fill it. Pretend success, send nothing.
+      if (trap?.value) {
+        form.hidden = true;
+        if (thanks) thanks.hidden = false;
+        return;
+      }
 
       const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
       const label = button.textContent;
@@ -304,7 +333,7 @@ const jsonLd = {
       button.textContent = 'Sending…';
       const fields: Record<string, string> = JSON.parse(form.dataset.fields || '{}');
       const body = new URLSearchParams();
-      for (const i of inputs) body.append(fields[i.name] ?? i.name, i.value.trim());
+      for (const i of inputs) body.append(fields[i.name] ?? i.name, value(i));
 
       try {
         // Google Forms doesn't send CORS headers, so the response is opaque; a network error still throws.
@@ -558,6 +587,13 @@ const jsonLd = {
     font-weight: 600;
     font-size: 0.95rem;
     margin-block-end: 0.35rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   .hint {
     order: 2;
