@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../site.config';
+import { meetup1 } from '../data/meetups';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Kraft Dev #1: Engineering Kraft in the Age of AI Agents',
+  description:
+    'Monthly in-person meetup in Tel Aviv for engineers, engineering leaders and product builders: Agentic SDLC, Dark Factories, AI agents in the product, and the hard skills that still matter.',
+  startDate: '2026-12-09T17:00:00+02:00',
+  endDate: '2026-12-09T20:00:00+02:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  url: 'https://luma.com/mbvm63vq',
+  image: meetup1.photos.map((p) => new URL(p.src, Astro.site).href),
+  isAccessibleForFree: true,
+  location: {
+    '@type': 'Place',
+    name: 'HiBob',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Derech Menachem Begin 148',
+      addressLocality: 'Tel Aviv',
+      addressCountry: 'IL',
+    },
+  },
+  organizer: { '@type': 'Organization', name: site.name, url: site.url, logo: new URL(`${base}favicon.svg`, Astro.site).href },
+  performer: meetup1.talks.map((t) => ({ '@type': 'Person', name: t.speaker, jobTitle: t.role, sameAs: t.url })),
+  subEvent: meetup1.talks.map((t) => ({
+    '@type': 'Event',
+    name: t.title,
+    startDate: `2026-12-09T${t.time}:00+02:00`,
+    performer: { '@type': 'Person', name: t.speaker },
+    location: { '@type': 'Place', name: 'HiBob', address: 'Derech Menachem Begin 148, Tel Aviv, Israel' },
+  })),
+};
+---
+
+<Base title={`Past meetups · ${site.name}`} description="Photos and talks from past Kraft Dev meetups in Tel Aviv." jsonLd={jsonLd}>
+  <header class="top wrap">
+    <a href={base} aria-label="Kraft Dev, home"><Logo /></a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="top-link" href={`${base}meetups`} aria-current="page">Past meetups</a>
+      <a class="top-cta" href={`${base}#join`}>Join the community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap intro">
+      <p class="label"><a href={base}>Kraft Dev</a> · Past meetups</p>
+      <h1>Past meetups</h1>
+      <p class="when">Photos and talks from every Kraft Dev evening so far. <a href={`${base}#next`}>Next meetup →</a></p>
+    </section>
+
+    <section class="wrap block" id="meetup-1" aria-labelledby="m1-h">
+      <p class="label">Meetup #1</p>
+      <h2 id="m1-h">{meetup1.date}</h2>
+      <p class="when">A full room at {meetup1.venue}. Thanks to {meetup1.host} for hosting. <a href={meetup1.luma} rel="noopener">Event page on Luma ↗</a></p>
+
+      <ul class="gallery">
+        {
+          meetup1.photos.map((p) => (
+            <li>
+              <a href={p.src} data-lightbox aria-label={`Open photo: ${p.alt}`}>
+                <img src={p.src} alt={p.alt} width="1400" height="1051" loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="talks-h">Talks</h3>
+      <ul class="talks">
+        {
+          meetup1.talks.map((t) => (
+            <li>
+              <div class="who">
+                <img src={t.photo} alt="" width="400" height="400" loading="lazy" decoding="async" />
+                <div>
+                  <p class="speaker">{t.speaker}</p>
+                  <p class="role">{t.role}</p>
+                </div>
+              </div>
+              <div>
+                <p class="slot">{t.time}</p>
+                <h4>{t.title}</h4>
+              </div>
+              <a class="profile" href={t.url} rel="noopener" aria-label={`${t.speaker} on ${t.site}`}>
+                {t.site} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <figure>
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Previous photo">‹</button>
+    <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Next photo">›</button>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="muted">Kraft Dev · Monthly meetup in Tel Aviv</p>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Lightbox: photos open over the page instead of navigating away. Without JS the links open the image.
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('lb-img') as HTMLImageElement | null;
+  const cap = document.getElementById('lb-cap');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+  let current = 0;
+
+  function show(i: number) {
+    if (!dialog || !img || !cap) return;
+    current = (i + links.length) % links.length;
+    const thumb = links[current].querySelector('img');
+    img.src = links[current].href;
+    img.alt = thumb?.alt ?? '';
+    cap.textContent = `${thumb?.alt ?? ''} (${current + 1}/${links.length})`;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    links.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(i);
+      }),
+    );
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const action = t.closest<HTMLElement>('[data-lb]')?.dataset.lb;
+      if (action === 'prev') show(current - 1);
+      else if (action === 'next') show(current + 1);
+      else if (action === 'close' || t === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    let startX = 0;
+    dialog.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+    dialog.addEventListener('close', () => links[current]?.focus());
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.88);
+  }
+  .lightbox figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3.5rem 1rem 1.5rem;
+    pointer-events: none;
+  }
+  .lightbox img {
+    max-width: min(100%, 1400px);
+    max-height: calc(100vh - 7rem);
+    object-fit: contain;
+    border-radius: var(--radius);
+    pointer-events: auto;
+  }
+  .lightbox figcaption {
+    color: #eceef2;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .lb-btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lb-btn:hover,
+  .lb-btn:focus-visible {
+    background: rgb(255 255 255 / 0.28);
+  }
+  .lb-close {
+    top: 1rem;
+    right: 1rem;
+  }
+  .lb-prev,
+  .lb-next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lb-prev {
+    left: 1rem;
+  }
+  .lb-next {
+    right: 1rem;
+  }
+  @media (max-width: 600px) {
+    .lb-prev,
+    .lb-next {
+      top: auto;
+      bottom: 1rem;
+      transform: none;
+    }
+  }
+  .intro {
+    padding-block: clamp(2rem, 6vw, 3.5rem) 1rem;
+  }
+  .intro .label a {
+    color: inherit;
+  }
+  .when a {
+    color: var(--accent-text);
+  }
+  .gallery {
+    list-style: none;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .gallery a {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+  .gallery a:hover img {
+    transform: scale(1.02);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery img {
+      transition: none;
+    }
+  }
+  .talks-h {
+    font-size: 1.4rem;
+  }
+  .talks {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .talks li {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    border-block-start: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .who img {
+    flex: none;
+    inline-size: 72px;
+    block-size: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--line);
+  }
+  .speaker {
+    margin: 0;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .role {
+    margin: 0.15rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .talks h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .slot {
+    margin: 0 0 0.25rem;
+    font: 500 0.85rem/1.4 var(--mono);
+    color: var(--accent-text);
+  }
+  .profile {
+    margin-block-start: auto;
+    align-self: flex-start;
+    font: 500 0.85rem/1.4 var(--mono);
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  .profile:hover {
+    text-decoration: underline;
+  }
+</style>

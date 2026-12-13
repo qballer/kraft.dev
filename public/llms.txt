@@ -4,15 +4,16 @@
 
 Topics: Agentic SDLC (AI agents across the software lifecycle), Dark Factories (lights-out, mostly autonomous software production), AI agents inside the product (architecture, evals, reliability, cost), and where hard engineering skills still matter.
 
-## Next meetup: Kraft Dev #1
+## Next meetup: Kraft Dev #2
 
-- Date: Wednesday 9 December 2026, 17:00–20:00 (Israel time, UTC+2)
-- Venue: HiBob offices, Derech Menachem Begin 148, Tel Aviv, Israel (bring ID for building security)
-- Entry: free, open registration (up to 300), waitlist when full
-- Registration: https://luma.com/mbvm63vq
-- Agenda: 17:00 doors, food, drinks and mingling · 17:45 Ariel Kaspit · 18:20 Doron Tsur · 18:55 Benjamin Gruenbaum · 19:25 wrap-up
+- January 2027, Tel Aviv. Date, venue and speakers to be announced.
+- Get notified: subscribe to the Kraft Dev calendar on Luma, https://luma.com/kraft-dev
+- Looking for speakers (practitioner talks, 20–30 minutes) and a host company (room for about 150, food and drinks). Contact Doron Tsur on LinkedIn: https://www.linkedin.com/in/doron-tsur
 
-## Talks
+## Past meetup: Kraft Dev #1, 9 December 2026, HiBob, Tel Aviv
+
+Photos and talks: https://kraft.dev/meetups
+
 
 - [Who Runs The Factory?](https://www.linkedin.com/in/ariel-kaspit-79b908196/): Ariel Kaspit, AIOps Engineer at HiBob
 - [Turning Lights in the Dark: Harness Engineering, Verification & Missing Evidence Layer](https://www.linkedin.com/in/doron-tsur): Doron Tsur, System Architect, Partner at Codo, founder of Kraft Dev
@@ -22,8 +23,8 @@ Topics: Agentic SDLC (AI agents across the software lifecycle), Dark Factories (
 
 - [Website](https://kraft.dev/): meetup details and the form to join the WhatsApp community
 - [Full page as markdown](https://kraft.dev/index.md)
-- [Register on Luma](https://luma.com/mbvm63vq)
+- [Meetup #1 on Luma](https://luma.com/mbvm63vq)
 
 ## Optional
 
-- Hosted by HiBob. Organised by Doron Tsur.
+- Meetup #1 was hosted by HiBob. Organised by Doron Tsur.

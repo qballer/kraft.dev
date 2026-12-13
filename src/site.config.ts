@@ -11,8 +11,10 @@ export const site = {
 } as const;
 
 export const links = {
-  /** Luma event page for meetup #1: the meetup section's register link. */
-  luma: 'https://luma.com/mbvm63vq' as string | null,
+  /** Luma event page for the next meetup: shows a register button when set. Meetup #1 was https://luma.com/mbvm63vq. */
+  luma: null as string | null,
+  /** Kraft Dev calendar on Luma: subscribers get an email when a new meetup is published. */
+  lumaCalendar: 'https://luma.com/kraft-dev',
 };
 
 /**

@@ -138,3 +138,68 @@ a:hover {
 [hidden] {
   display: none !important;
 }
+
+/* Shared page chrome: header, sections, footer. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  --logo-h: 30px;
+  flex-wrap: wrap;
+}
+.top a {
+  text-decoration: none;
+}
+.top-cta {
+  font: 600 0.9rem/1 var(--sans);
+  padding: 0.6em 1em;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+}
+.top-link {
+  font: 500 0.9rem/1 var(--sans);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.top-link:hover,
+.top-link[aria-current='page'] {
+  color: var(--ink);
+}
+.top-cta:hover {
+  border-color: var(--accent);
+}
+.block {
+  padding-block: clamp(2rem, 6vw, 3.5rem);
+  border-block-start: 1px solid var(--line);
+}
+.when {
+  color: var(--ink-2);
+  font-size: 1.1rem;
+}
+.foot {
+  margin-block-start: 2rem;
+  padding-block: 2rem;
+  border-block-start: 1px solid var(--line);
+}
+.foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.foot p {
+  margin: 0;
+}
+.muted {
+  color: var(--ink-2);
+}

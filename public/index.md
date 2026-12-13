@@ -9,24 +9,21 @@ Kraft Dev is a monthly, in-person meetup in Tel Aviv for engineers, engineering 
 3. **Agents in the product**: shipping agents as product features: architecture, evals, UX, reliability and cost.
 4. **Where Kraft still matters**: which hard engineering skills still count, and how we grow engineers when AI writes most of the code.
 
-## Meetup #1
+## Next meetup: #2
 
-- **When:** Wednesday 9 December 2026, 17:00–20:00 (Israel time), 6th night of Hanukkah
-- **Where:** HiBob offices, Derech Menachem Begin 148, Tel Aviv
-- **Entry:** free, open registration, limited spots
-- **Register:** https://luma.com/mbvm63vq
+January 2027, Tel Aviv. Date, venue and speakers coming soon; join the WhatsApp community to hear first, or [subscribe to the Kraft Dev calendar on Luma](https://luma.com/kraft-dev).
 
-### Agenda
+- **Give a talk:** real stories from practitioners building with agents, 20–30 minutes.
+- **Host a meetup:** a room for about 150 engineers, food and drinks for one evening.
+- **Contact:** [Doron Tsur on LinkedIn](https://www.linkedin.com/in/doron-tsur)
 
-| Time | |
-|---|---|
-| 17:00 | Doors open, food, drinks & mingling |
-| 17:45 | Talk: Ariel Kaspit |
-| 18:20 | Talk: Doron Tsur |
-| 18:55 | Talk: Benjamin Gruenbaum |
-| 19:25 | Wrap-up |
+## Past meetups
 
-### Speakers
+### #1 · Wednesday 9 December 2026
+
+A full room at HiBob, Tel Aviv ([Luma page](https://luma.com/mbvm63vq)). Photos and talks: https://kraft.dev/meetups
+
+#### Talks
 
 - **Ariel Kaspit**, AIOps Engineer, HiBob: *Who Runs The Factory?* ([LinkedIn](https://www.linkedin.com/in/ariel-kaspit-79b908196/))
 - **Doron Tsur**, System Architect, Partner at Codo: *Turning Lights in the Dark: Harness Engineering, Verification & Missing Evidence Layer* ([LinkedIn](https://www.linkedin.com/in/doron-tsur))
@@ -34,6 +31,6 @@ Kraft Dev is a monthly, in-person meetup in Tel Aviv for engineers, engineering 
 
 ## Join the WhatsApp community
 
-Get meetup announcements, talk calls and the conversation between meetups. Sign up with the form at https://kraft.dev/#join (name, company, role, email, phone); we send the WhatsApp invite.
+Get meetup announcements, talk calls and the conversation between meetups. Sign up with the form at https://kraft.dev/#join (name, company, role, email, Israeli mobile, LinkedIn profile); we send the WhatsApp invite.
 
-Hosted by HiBob.
+Meetup #1 was hosted by HiBob.
